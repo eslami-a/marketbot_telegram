@@ -1,0 +1,22 @@
+# Deploy model: this file + worker.bundle.js at the repo root are the ONLY
+# files Cloudflare needs. `npx wrangler deploy` serves worker.bundle.js
+# directly — folder layout and extra files in the repo cannot break a build.
+# (Source of truth for development stays in src/; tests run against src/.)
+name = "marketbot"
+main = "worker.bundle.js"
+compatibility_date = "2026-12-01"
+
+# D1 database (marketbot).
+[[d1_databases]]
+binding = "DB"
+database_name = "marketbot"
+database_id = "1fc98cb4-056c-455e-8d68-1c24815264d3"
+
+# KV namespace (cache).
+[[kv_namespaces]]
+binding = "CACHE"
+id = "e17788d1e3f6433c9f14ec25ac38c667"
+
+# Fetch sources every 30 minutes.
+[triggers]
+crons = ["*/30 * * * *"]

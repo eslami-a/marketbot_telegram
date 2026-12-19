@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "updated_at": "2026-12-14T10:30:00+03:30",
+    "published_at": "2026-12-14T10:30:00+03:30"
+  },
+  "data": [
+    {
+      "symbol": "USD_IRR_FREE",
+      "price": 287200,
+      "stale": false,
+      "source": "iran-market"
+    },
+    {
+      "symbol": "GOLD_18K_IRR",
+      "price": 25059800,
+      "stale": false,
+      "source": "iran-market"
+    },
+    {
+      "symbol": "COIN_EMAMI_IRR",
+      "price": 245600000,
+      "stale": false,
+      "source": "iran-market"
+    },
+    {
+      "symbol": "USDT_IRR",
+      "price": 291500,
+      "stale": true,
+      "source": "iran-market"
+    }
+  ]
+}

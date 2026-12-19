@@ -1,0 +1,22 @@
+{
+  "name": "marketbot-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ربات تحلیل بازار تلگرام + Mini App روی Cloudflare Workers (نمونه‌کار)",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "esbuild src/index.js --bundle --format=esm --target=es2022 --outfile=worker.bundle.js",
+    "test": "node --test test/*.test.js",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 migrations apply marketbot --remote",
+    "db:init:local": "wrangler d1 migrations apply marketbot --local"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "wrangler": "^4.173.1"
+  }
+}
